@@ -1,6 +1,6 @@
 {
-    "name": "salescheck",
-    "short_name": "salescheck",
+    "name": "Salescheck",
+    "short_name": "Salescheck",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
