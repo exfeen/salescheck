@@ -7,7 +7,7 @@
 <p align="center">Sales, dues and stock tracker for small shops.</p>
 
 <p align="center">
-  <a href="https://github.app/salescheck/actions/workflows/build.yml"><img src="https://github.app/salescheck/actions/workflows/build.yml/badge.svg" alt="Build"></a>
+  <a href="https://github.com/exfeen/salescheck/actions/workflows/build.yml"><img src="https://github.com/exfeen/salescheck/actions/workflows/build.yml/badge.svg" alt="Build"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License: GPL-3.0"></a>
   <img src="https://img.shields.io/badge/platforms-Android%20%7C%20iOS%20%7C%20iPadOS%20%7C%20macOS-lightgrey" alt="Platforms: Android, iOS, iPadOS, macOS">
 </p>
@@ -127,4 +127,4 @@ Salescheck is licensed under the [GNU General Public License v3.0](LICENSE).
 
 ## Contact
 
-[@exfeen](https://github.com/exfeen) on GitHub
+[@exfeen](https://github.com/exfeen) on GitHub. Privacy: [PRIVACY.md](PRIVACY.md). Terms: [TERMS.md](TERMS.md).

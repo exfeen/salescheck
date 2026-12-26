@@ -9,12 +9,17 @@ class GoogleDriveService {
 
   GoogleDriveService(this.driveApi);
 
-  Future<String> _getOrCreateFolder(String folderName, {String? parentId}) async {
+  Future<String?> _findFolder(String folderName, {String? parentId}) async {
     final query = "name = '$folderName' and mimeType = 'application/vnd.google-apps.folder' and trashed = false${parentId != null ? " and '$parentId' in parents" : ""}";
     final folderList = await driveApi.files.list(q: query);
+    final files = folderList.files;
+    return files != null && files.isNotEmpty ? files.first.id : null;
+  }
 
-    if (folderList.files != null && folderList.files!.isNotEmpty) {
-      return folderList.files!.first.id!;
+  Future<String> _getOrCreateFolder(String folderName, {String? parentId}) async {
+    final found = await _findFolder(folderName, parentId: parentId);
+    if (found != null) {
+      return found;
     } else {
       final folder = drive.File()
         ..name = folderName
@@ -33,7 +38,21 @@ class GoogleDriveService {
     return currentParentId!;
   }
 
-  static const _root = ['Vecvel', 'Tools', 'Salescheck-App'];
+  /// The folder for an existing path, or null; creates nothing.
+  Future<String?> _findPath(List<String> pathSegments) async {
+    String? currentParentId;
+    for (final segment in pathSegments) {
+      currentParentId = await _findFolder(segment, parentId: currentParentId);
+      if (currentParentId == null) return null;
+    }
+    return currentParentId;
+  }
+
+  static const _root = ['Salescheck'];
+
+  /// Where versions before 1.6 saved backups. Still read for restore, never
+  /// created or written.
+  static const _oldRoot = ['Vecvel', 'Tools', 'Salescheck-App'];
 
   /// Format-1 backups (bare list of sales), written by app versions before
   /// products. Old builds list every file in their folder and try to read it,
@@ -61,11 +80,14 @@ class GoogleDriveService {
     await driveApi.files.create(file, uploadMedia: media);
   }
 
-  /// Backups in every format, newest first.
+  /// Backups in every format, in the current and the old folder, newest
+  /// first.
   Future<List<drive.File>> listBackups() async {
     final files = <drive.File>[
+      ...await _listFiles(await _ensurePath([..._root, _folder])),
       for (final folder in [_folder, _jsonFolder, _legacyFolder])
-        ...await _listFiles(await _ensurePath([..._root, folder])),
+        if (await _findPath([..._oldRoot, folder]) case final id?)
+          ...await _listFiles(id),
     ];
     final epoch = DateTime.fromMillisecondsSinceEpoch(0);
     files.sort((a, b) => (b.createdTime ?? epoch).compareTo(a.createdTime ?? epoch));

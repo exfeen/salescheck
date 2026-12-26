@@ -7,9 +7,8 @@ Only the latest release in the stores (currently 1.5.x) gets security fixes.
 ## Reporting a vulnerability
 
 Please don't open a public issue. Report it privately through
-[GitHub's private vulnerability reporting](https://github.app/salescheck/security/advisories/new)
-with the steps to reproduce and the app
-version and platform.
+[GitHub's private vulnerability reporting](https://github.com/exfeen/salescheck/security/advisories/new),
+with the steps to reproduce and the app version and platform.
 
 You'll get a reply within a few days. Once a fix is out in the stores, the
 report can be made public, with credit if you want it.

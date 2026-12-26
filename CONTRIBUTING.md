@@ -7,7 +7,7 @@ Thanks for helping with Salescheck. Bug reports, fixes and translations are all 
 You need Flutter 3.50 (stable) and, for Android builds, Java 25.
 
 ```bash
-git clone https://github.app/salescheck.git
+git clone https://github.com/exfeen/salescheck.git
 cd salescheck
 scripts/firebase/placeholder_config.sh
 flutter pub get
