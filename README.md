@@ -61,8 +61,8 @@ stays on the device.
 | Platform | Get it | Requires |
 | --- | --- | --- |
 | Android | [Google Play](https://play.google.com/store/apps/details?id=app.salescheck) | Android phone or tablet |
-| iPhone and iPad | [App Store](https://apps.apple.com/app/id6795532886) | iOS 15 or later |
-| Mac | [Mac App Store](https://apps.apple.com/app/id6795532886?platform=mac) | macOS 12 or later |
+| iPhone and iPad | [App Store](https://apps.apple.com/app/id6852475407) | iOS 15 or later |
+| Mac | [Mac App Store](https://apps.apple.com/app/id6852475407?platform=mac) | macOS 12 or later |
 
 Salescheck is free. Salescheck Premium, a monthly or yearly subscription in the
 app, unlocks AI chat.
