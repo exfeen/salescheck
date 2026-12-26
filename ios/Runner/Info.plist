@@ -79,7 +79,7 @@
 		<key>UIStatusBarHidden</key>
 		<false/>
 		<key>GIDClientID</key>
-		<string>365824789047-0m1pe6j95pjikhks4ufbvjrnrgdqfhhm.apps.googleusercontent.com</string>
+		<string>365824789047-6g18bfkvso0klfqmjfm3ic3ubk2k6ir4.apps.googleusercontent.com</string>
 		<key>CFBundleURLTypes</key>
 		<array>
 			<dict>
@@ -87,7 +87,7 @@
 				<string>Editor</string>
 				<key>CFBundleURLSchemes</key>
 				<array>
-					<string>com.googleusercontent.apps.365824789047-0m1pe6j95pjikhks4ufbvjrnrgdqfhhm</string>
+					<string>com.googleusercontent.apps.365824789047-6g18bfkvso0klfqmjfm3ic3ubk2k6ir4</string>
 				</array>
 			</dict>
 		</array>
